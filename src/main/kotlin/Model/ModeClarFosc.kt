@@ -12,6 +12,6 @@ enum class ModeClarFosc (val consoleColor: String,
                          val backgroundColor: String,
                          val textColor: String) {
     RESET("\u001b[0m", "transparent", "black"),
-    BLACK("\u001b[0;30m", "black", "white"),
-    WHITE("\u001b[0;37m", "white", "black")
+    FOSC("\u001b[0;30m", "black", "white"),
+    CLAR("\u001b[0;37m", "white", "black")
 }
