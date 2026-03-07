@@ -5,7 +5,7 @@ package Model
  * Permet els seguents tipus de modes:
  * - Clar
  * - Fosc
- * @author Xavi-H && Adan
+ * @author Xavi-H && 21adannrioss
  * @since 06/03/2026
  */
 enum class ModeClarFosc (val consoleColor: String,
