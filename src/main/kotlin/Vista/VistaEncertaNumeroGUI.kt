@@ -22,54 +22,83 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
 
     // Interficie gràfica
     override fun start(primaryStage: Stage) {
+
         // Botons
-        val btnModeClar = Button("Mode clar")
-        val btnModeFosc = Button("Mode fosc")
         val btnEncertar = Button("Encertar")
         val btnNovaPartida = Button("Nova partida")
+
         // Text
         val txtNumeroEncertar = TextField()
-        // Label
-        val lblResultat = Label()
-        // Desplegable
-        val desplegableColors = ComboBox<ModeClarFosc>()
-        desplegableColors.items.addAll(ModeClarFosc.values()) // Afageix els colors del enum al desplegable
 
-        // Events dels botons
-        btnEncertar.setOnAction { // Quan es cliqui el botó d'encertar número
+        // Labels
+        val lblResultat = Label()
+        val lblHistorial = Label("Números provats: ")
+
+        // Desplegable per colors
+        val desplegableColors = ComboBox<ModeClarFosc>()
+        desplegableColors.items.addAll(ModeClarFosc.values())
+
+        // EVENT 1 → Botó encertar
+        btnEncertar.setOnAction {
+
             val numeroUsuari = txtNumeroEncertar.text.toIntOrNull()
-            if (numeroUsuari == null) lblResultat.text = "Introdueix un número entre 1 i 100"
+
+            if (numeroUsuari == null) lblResultat.text = "Introdueix un número vàlid entre 1 i 100"
             else {
                 val resultat = controlador.comprovarNumero(numeroUsuari)
                 lblResultat.text = resultat
+
+                // Actualitzar historial
+                lblHistorial.text = "Números provats: ${controlador.obtenirHistorial()}"
             }
         }
 
-        // Quan s'interactuï amb el desplegable
+        // Nova partida
+        btnNovaPartida.setOnAction {
+            controlador.novaPartida()
+            lblResultat.text = "Nova partida iniciada!"
+            lblHistorial.text = "Números provats: "
+            txtNumeroEncertar.clear()
+        }
+
+        // Canviar mode clar/fosc
         desplegableColors.setOnAction {
+
             val colorTriat = desplegableColors.value
+
             primaryStage.scene.root.style = "-fx-background-color: ${colorTriat.backgroundColor};"
 
-            // Aplica el color de text a tots els Labels
             primaryStage.scene.root.lookupAll(".label").forEach {
                 if (it is Label) it.style = "-fx-text-fill: ${colorTriat.textColor};"
             }
         }
+
+        // Mouse en el botó
+        btnEncertar.setOnMouseEntered {
+            lblResultat.text = "Prova sort!"
+        }
+
+        // Tecla pressionada al textfield
+        txtNumeroEncertar.setOnKeyPressed {
+            println("Tecla pressionada")
+        }
+
         // Organitzar el contingut de la vista
         val vBox = VBox(10.0)
         vBox.padding = Insets(20.0)
-        vBox.children.addAll (
+        vBox.children.addAll(
             Label("Escull el color de fons"),
             desplegableColors,
             Label("Introdueix un número del 1 al 100:"),
             txtNumeroEncertar,
             btnEncertar,
             lblResultat,
+            lblHistorial,
             btnNovaPartida
         )
-        primaryStage.title = "Vista encerta el número GUI"
-        primaryStage.scene = Scene(vBox, 300.0, 200.0)
+
+        primaryStage.title = "Encerta el número"
+        primaryStage.scene = Scene(vBox, 320.0, 250.0)
         primaryStage.show()
     }
-
 }
