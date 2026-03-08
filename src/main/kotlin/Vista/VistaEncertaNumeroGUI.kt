@@ -16,7 +16,6 @@ import javafx.stage.Stage
 // TODO: Hacer una especie de puntuaciones para si lo acierta a la primera gana x puntos etc y guardarlo en la lista de la clase DadesJugadorsHighScore
 // TODO: Boton para ver ranquin de todos los jugadores ordenados por puntuacion
 // TODO: El controlador ha de gestionar les possibles excepcions en temps d’execució. No se si se refiere a usar excepciones literales o solo controlar errores.
-// TODO: Hacer un Readme.md bien explicado
 
 class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): Application() {
 

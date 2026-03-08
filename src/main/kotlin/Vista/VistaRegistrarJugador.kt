@@ -15,13 +15,15 @@ class VistaRegistrarJugador: Application() {
     override fun start(primaryStage: Stage) {
         val txtNomJugador = TextField()
         val btnRegistrarJugador = Button("Registrar Jugador")
+        val missatge = Label()
 
         val vBox = VBox(10.0)
         vBox.padding = Insets(20.0)
         vBox.children.addAll (
-            Label("Introdueix el teu nom"),
+            Label("Introdueix el teu nom:"),
             txtNomJugador,
-            btnRegistrarJugador
+            btnRegistrarJugador,
+            missatge
         )
         btnRegistrarJugador.setOnAction {
             val nomJugador = txtNomJugador.text
@@ -29,6 +31,8 @@ class VistaRegistrarJugador: Application() {
                 controller.registrarJugador(nomJugador)
                 val vistaJoc = VistaEncertaNumeroGUI(controller)
                 vistaJoc.start(primaryStage)
+            } else {
+                missatge.text = "Introdueix el teu nom!"
             }
         }
         primaryStage.scene = Scene(vBox, 300.0, 200.0)
