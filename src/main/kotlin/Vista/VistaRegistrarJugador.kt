@@ -27,7 +27,7 @@ class VistaRegistrarJugador: Application() {
         )
         btnRegistrarJugador.setOnAction {
             val nomJugador = txtNomJugador.text
-            if (nomJugador.isNotEmpty()){
+            if (nomJugador.isNotBlank()){
                 controller.registrarJugador(nomJugador)
                 val vistaJoc = VistaEncertaNumeroGUI(controller)
                 vistaJoc.start(primaryStage)
