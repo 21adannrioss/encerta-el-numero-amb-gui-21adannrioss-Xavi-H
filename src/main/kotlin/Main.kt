@@ -1,4 +1,5 @@
-import Controller.execucióPrograma
+import Vista.VistaEncertaNumeroGUI
+import javafx.application.Application
 
 /**
  * Crida al controlador que executa tot el programa
@@ -6,5 +7,5 @@ import Controller.execucióPrograma
  * @since 06/03/2026
  */
 fun main() {
-    execucióPrograma()
+    Application.launch(VistaEncertaNumeroGUI::class.java)
 }

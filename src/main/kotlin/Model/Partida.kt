@@ -1,23 +1,20 @@
 package Model
 
-/**
- * Classe encarregada de gestionar el llistat de números aleatoris que ja han estat jugats o intentats durant la partida.
- *
- * @author Xavi-H && 21adannrioss
- * @since 07/03/2026
- */
-class LlistatNumerosRandomsJugats {
-    private val historial: MutableList<Int>
+class Partida {
+    private val min: Int
+    private val max: Int
+    private val intentsMax: Int
+    private val numeroRandom: Int
+    private var intentsActuals: Int
+    private var historial: MutableList<Int>
 
-    /**
-     * Inicialitza l'historial de números jugats.
-     *
-     * @param historial Llista inicial de números jugats
-     * @author Xavi-H && 21adannrioss
-     * @since 07/03/2026
-     */
-    constructor(historial: MutableList<Int>) {
-        this.historial = historial
+    constructor(min: Int, max: Int, intentsMax: Int) {
+        this.min = min
+        this.max = max
+        this.intentsMax = intentsMax
+        this.intentsActuals = 0
+        this.historial = mutableListOf()
+        this.numeroRandom = (this.min..this.max).random()
     }
 
     /**
@@ -77,5 +74,12 @@ class LlistatNumerosRandomsJugats {
      */
     public fun reiniciar() {
         this.historial.clear()
+    }
+
+    public fun aumentarIntents(){
+        this.intentsActuals++
+    }
+    public fun getNumeroRandom(): Int{
+        return this.numeroRandom
     }
 }
