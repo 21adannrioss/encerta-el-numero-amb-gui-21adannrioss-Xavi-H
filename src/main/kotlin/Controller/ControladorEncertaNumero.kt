@@ -13,18 +13,28 @@ class ControladorEncertaNumero {
     private val partida = Partida(0,100, 5)
     private val jugadors = LlistaJugadors()
 
-    public fun comprovarNumero(num: Int): String {
+    fun comprovarNumero(num: Int): String {
+        if (this.partida.jaExisteix(num)) return "Aquest número ja l'has provat!"
+
         this.partida.aumentarIntents()
         this.partida.registrarIntent(num)
-        var missatge: String
-        if (num == this.partida.getNumeroRandom()) missatge = "Has encertat"
-        else if (num < this.partida.getNumeroRandom()) missatge = "El número a encertar és més gran."
-        else missatge = "El número a encertar és més petit."
-        return missatge
+
+        if (num == this.partida.getNumeroRandom()) return "Has encertat el número!"
+        if (this.partida.getIntentsActuals() >= this.partida.getIntentsMax()) return "Has perdut! El número era ${this.partida.getNumeroRandom()}"
+        if (num < this.partida.getNumeroRandom()) return "El número és més gran"
+        return "El número és més petit"
     }
 
     public fun registrarJugador(nomJugador: String) {
         val jugador = Jugador(nomJugador, 0)
-        jugadors.addJugador(jugador)
+        this.jugadors.addJugador(jugador)
+    }
+
+    fun novaPartida(){
+        this.partida.reiniciar()
+    }
+
+    fun obtenirHistorial(): String{
+        return this.partida.obtenirHistorial()
     }
 }
