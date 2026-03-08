@@ -2,7 +2,7 @@ import Vista.VistaEncertaNumeroGUI
 import javafx.application.Application
 
 /**
- * Crida al controlador que executa tot el programa
+ * Crida a la vista que executa tot el programa
  * @author Xavi-H && Adan
  * @since 06/03/2026
  */

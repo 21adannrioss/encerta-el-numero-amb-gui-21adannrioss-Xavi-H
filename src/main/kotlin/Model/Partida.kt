@@ -76,9 +76,20 @@ class Partida {
         this.historial.clear()
     }
 
+    /**
+     * Setter que aumenta en 1 els intents actuals que ha fet l'usuari
+     * @author Xavi-H && Adan
+     * @since 08/03/2026
+     */
     public fun aumentarIntents(){
         this.intentsActuals++
     }
+
+    /**
+     * Getter que retorna el numero random generat
+     * @author Xavi-H && Adan
+     * @since 08/03/2026
+     */
     public fun getNumeroRandom(): Int{
         return this.numeroRandom
     }
