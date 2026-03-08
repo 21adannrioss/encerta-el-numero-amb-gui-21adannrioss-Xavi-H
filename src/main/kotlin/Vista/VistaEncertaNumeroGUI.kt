@@ -12,17 +12,13 @@ import javafx.stage.Stage
 
 // Faltaria hacer:
 // TODO: El modo claro y oscuro, y poder cambiar entre ellos
-// TODO: Boton para empezar una nueva partida
-// TODO: Hacer como una pestaña antes de la partida para guardar nombre del jugador y almacenarlo en la lista de jugadores
+// TODO: Que el boton de nueva partida haga una nueva
 // TODO: Hacer una especie de puntuaciones para si lo acierta a la primera gana x puntos etc y guardarlo en la lista de la clase DadesJugadorsHighScore
 // TODO: Boton para ver ranquin de todos los jugadores ordenados por puntuacion
 // TODO: El controlador ha de gestionar les possibles excepcions en temps d’execució. No se si se refiere a usar excepciones literales o solo controlar errores.
 // TODO: Hacer un Readme.md bien explicado
 
-class VistaEncertaNumeroGUI: Application() {
-
-    // Controlador de la lógica
-    val controlador = ControladorEncertaNumero()
+class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): Application() {
 
     // Interficie gràfica
     override fun start(primaryStage: Stage) {
@@ -30,6 +26,7 @@ class VistaEncertaNumeroGUI: Application() {
         val btnModeClar = Button("Mode clar")
         val btnModeFosc = Button("Mode fosc")
         val btnEncertar = Button("Encertar")
+        val btnNovaPartida = Button("Nova partida")
         // Text
         val txtNumeroEncertar = TextField()
         // Label
@@ -44,10 +41,11 @@ class VistaEncertaNumeroGUI: Application() {
             Label("Introdueix un número del 1 al 100:"),
             txtNumeroEncertar,
             btnEncertar,
-            lblResultat
+            lblResultat,
+            btnNovaPartida
         )
         // Events dels botons
-        btnEncertar.setOnAction { // Quan es cliqui
+        btnEncertar.setOnAction { // Quan es cliqui el botó d'encertar número
             val numeroUsuari = txtNumeroEncertar.text.toIntOrNull()
             if (numeroUsuari == null) lblResultat.text = "Introdueix un número entre 1 i 100"
             else {
@@ -56,9 +54,8 @@ class VistaEncertaNumeroGUI: Application() {
             }
         }
 
-        val scene = Scene(vBox, 300.0, 200.0)
         primaryStage.title = "Vista encerta el número GUI"
-        primaryStage.scene = scene
+        primaryStage.scene = Scene(vBox, 300.0, 200.0)
         primaryStage.show()
     }
 

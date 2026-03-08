@@ -6,18 +6,17 @@ package Model
  * @author Xavi-H && 21adannrioss
  * @since 07/03/2026
  */
-class DadesJugadorsIHighScore {
+class LlistaJugadors {
     private val llistaJugadors: MutableList<Jugador>
 
     /**
      * Inicialitza la llista de jugadors.
      *
-     * @param llistaJugados Llista inicial de jugadors amb les seves puntuacions
      * @author Xavi-H && 21adannrioss
      * @since 07/03/2026
      */
-    constructor(llistaJugados: MutableList<Jugador>) {
-        this.llistaJugadors = llistaJugados
+    constructor() {
+        this.llistaJugadors = mutableListOf()
     }
 
     /**
@@ -60,5 +59,8 @@ class DadesJugadorsIHighScore {
             textRanking += "${jugador.nom}: ${jugador.millorPuntuacio} intents\n"
         }
         return textRanking
+    }
+    public fun addJugador(jugador: Jugador){
+        this.llistaJugadors.add(jugador)
     }
 }
