@@ -78,7 +78,7 @@ class Partida {
 
     /**
      * Setter que aumenta en 1 els intents actuals que ha fet l'usuari
-     * @author Xavi-H && Adan
+     * @author Xavi-H && 21adannrioss
      * @since 08/03/2026
      */
     public fun aumentarIntents(){
@@ -87,10 +87,30 @@ class Partida {
 
     /**
      * Getter que retorna el numero random generat
-     * @author Xavi-H && Adan
+     * @author Xavi-H && 21adannrioss
      * @since 08/03/2026
      */
     public fun getNumeroRandom(): Int{
         return this.numeroRandom
+    }
+
+    /**
+     * Getter que retorna els intents actuals
+     *
+     * @author Xavi-H && 21adannrioss
+     * @since 08/03/2026
+     */
+    public fun getIntentsActuals(): Int{
+        return this.intentsActuals
+    }
+
+    /**
+     * Getter que retorna el màxim d'intents permesos
+     *
+     * @author Xavi-H && 21adannrioss
+     * @since 08/03/2026
+     */
+    public fun getIntentsMax(): Int{
+        return this.intentsMax
     }
 }
