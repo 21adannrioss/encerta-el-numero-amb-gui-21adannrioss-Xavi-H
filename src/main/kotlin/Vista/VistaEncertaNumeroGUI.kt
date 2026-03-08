@@ -1,17 +1,18 @@
 package Vista
 
 import Controller.ControladorEncertaNumero
+import Model.ModeClarFosc
 import javafx.application.Application
 import javafx.geometry.Insets
 import javafx.scene.Scene
 import javafx.scene.control.Button
+import javafx.scene.control.ComboBox
 import javafx.scene.control.Label
 import javafx.scene.control.TextField
 import javafx.scene.layout.VBox
 import javafx.stage.Stage
 
 // Faltaria hacer:
-// TODO: El modo claro y oscuro, y poder cambiar entre ellos
 // TODO: Que el boton de nueva partida haga una nueva
 // TODO: Hacer una especie de puntuaciones para si lo acierta a la primera gana x puntos etc y guardarlo en la lista de la clase DadesJugadorsHighScore
 // TODO: Boton para ver ranquin de todos los jugadores ordenados por puntuacion
@@ -30,19 +31,10 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
         val txtNumeroEncertar = TextField()
         // Label
         val lblResultat = Label()
+        // Desplegable
+        val desplegableColors = ComboBox<ModeClarFosc>()
+        desplegableColors.items.addAll(ModeClarFosc.values()) // Afageix els colors del enum al desplegable
 
-        // Organitzar el contingut de la vista
-        val vBox = VBox(10.0)
-        vBox.padding = Insets(20.0)
-        vBox.children.addAll (
-            btnModeClar,
-                    btnModeFosc,
-            Label("Introdueix un número del 1 al 100:"),
-            txtNumeroEncertar,
-            btnEncertar,
-            lblResultat,
-            btnNovaPartida
-        )
         // Events dels botons
         btnEncertar.setOnAction { // Quan es cliqui el botó d'encertar número
             val numeroUsuari = txtNumeroEncertar.text.toIntOrNull()
@@ -53,6 +45,28 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
             }
         }
 
+        // Quan s'interactuï amb el desplegable
+        desplegableColors.setOnAction {
+            val colorTriat = desplegableColors.value
+            primaryStage.scene.root.style = "-fx-background-color: ${colorTriat.backgroundColor};"
+
+            // Aplica el color de text a tots els Labels
+            primaryStage.scene.root.lookupAll(".label").forEach {
+                if (it is Label) it.style = "-fx-text-fill: ${colorTriat.textColor};"
+            }
+        }
+        // Organitzar el contingut de la vista
+        val vBox = VBox(10.0)
+        vBox.padding = Insets(20.0)
+        vBox.children.addAll (
+            Label("Escull el color de fons"),
+            desplegableColors,
+            Label("Introdueix un número del 1 al 100:"),
+            txtNumeroEncertar,
+            btnEncertar,
+            lblResultat,
+            btnNovaPartida
+        )
         primaryStage.title = "Vista encerta el número GUI"
         primaryStage.scene = Scene(vBox, 300.0, 200.0)
         primaryStage.show()
