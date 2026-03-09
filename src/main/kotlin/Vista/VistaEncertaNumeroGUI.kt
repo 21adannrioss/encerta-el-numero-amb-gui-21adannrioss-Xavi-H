@@ -13,9 +13,7 @@ import javafx.scene.layout.VBox
 import javafx.stage.Stage
 
 // Faltaria hacer:
-// TODO: Ordenar ranking de puntuacion
 // TODO: Mejorar Diseño de la vista i mejorar README (esto lo hacemos mañana cuando lo tengamos todo echo)
-// TODO: El controlador ha de gestionar les possibles excepcions en temps d’execució. No se si se refiere a usar excepciones literales o solo controlar errores.
 
 class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): Application() {
 
@@ -41,7 +39,7 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
         val desplegableColors = ComboBox<ModeClarFosc>()
         desplegableColors.items.addAll(ModeClarFosc.values())
 
-        // EVENT 1 → Botó encertar
+        // Botó encertar
         btnEncertar.setOnAction {
 
             val numeroUsuari = txtNumeroEncertar.text.toIntOrNull()

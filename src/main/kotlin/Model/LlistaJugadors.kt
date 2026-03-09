@@ -24,7 +24,7 @@ class LlistaJugadors {
     }
 
     /**
-     * Genera el text del rànquing per mostrar-lo a la vista.
+     * Genera el text del rànquing per mostrar-lo a la vista ja ordenat.
      *
      * @return Text amb el rànquing complet o un missatge si no hi ha dades
      * @author Xavi-H && 21adannrioss
@@ -32,8 +32,19 @@ class LlistaJugadors {
      */
     public fun generarRankingText(): String {
         if (this.llistaJugadors.isEmpty()) return "No hi ha dades de rànquing."
+
+        val jugadorsOrdenats = this.llistaJugadors.toMutableList()
+        for (i in 0 until jugadorsOrdenats.size - 1) {
+            for (j in i + 1 until jugadorsOrdenats.size) {
+                if (jugadorsOrdenats[i].getMillorPuntacio() < jugadorsOrdenats[j].getMillorPuntacio()) {
+                    val posTemp = jugadorsOrdenats[i]
+                    jugadorsOrdenats[i] = jugadorsOrdenats[j]
+                    jugadorsOrdenats[j] = posTemp
+                }
+            }
+        }
         var textRanking = "--- RÀNQUING ---\n"
-        for (jugador in this.llistaJugadors) {
+        for (jugador in jugadorsOrdenats) {
             textRanking += "${jugador.getNom()}: ${jugador.getMillorPuntacio()} \n"
         }
         return textRanking
