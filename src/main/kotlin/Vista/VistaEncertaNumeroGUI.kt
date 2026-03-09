@@ -78,11 +78,6 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
             lblResultat.text = "Prova sort!"
         }
 
-        // Tecla pressionada al textfield
-        txtNumeroEncertar.setOnKeyPressed {
-            println("Tecla pressionada")
-        }
-
         // Organitzar el contingut de la vista
         val vBox = VBox(10.0)
         vBox.padding = Insets(20.0)
