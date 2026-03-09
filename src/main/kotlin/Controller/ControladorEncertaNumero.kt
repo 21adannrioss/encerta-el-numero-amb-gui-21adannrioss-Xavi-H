@@ -12,11 +12,13 @@ import Model.Partida
 class ControladorEncertaNumero {
     private val partida = Partida(0,100, 5)
     private val jugadors = LlistaJugadors()
+    private var jugador = Jugador("")
 
     fun comprovarNumero(num: Int): String {
         if (this.partida.jaExisteix(num)) return "Aquest número ja l'has provat!"
 
         this.partida.aumentarIntents()
+        this.jugador.reduirPunts()
         this.partida.registrarIntent(num)
 
         if (num == this.partida.getNumeroRandom()) return "Has encertat el número!"
@@ -26,15 +28,24 @@ class ControladorEncertaNumero {
     }
 
     public fun registrarJugador(nomJugador: String) {
-        val jugador = Jugador(nomJugador, 0)
-        this.jugadors.addJugador(jugador)
+        this.jugador = Jugador(nomJugador)
+        //this.jugadors.addJugador(jugador)
     }
 
-    fun novaPartida(){
+    public fun novaPartida(){
         this.partida.reiniciar()
     }
 
-    fun obtenirHistorial(): String{
+    public fun obtenirHistorial(): String{
         return this.partida.obtenirHistorial()
     }
+
+    public fun comprovarIntents(): Int{
+        val intentsRestants: Int = partida.getIntentsMax() - partida.getIntentsActuals()
+        return intentsRestants
+    }
+    public  fun getJugador(): Jugador {
+        return this.jugador
+    }
+
 }

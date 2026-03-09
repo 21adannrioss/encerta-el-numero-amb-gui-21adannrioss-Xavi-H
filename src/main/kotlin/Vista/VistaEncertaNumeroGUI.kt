@@ -13,7 +13,6 @@ import javafx.scene.layout.VBox
 import javafx.stage.Stage
 
 // Faltaria hacer:
-// TODO: Que el boton de nueva partida haga una nueva
 // TODO: Hacer una especie de puntuaciones para si lo acierta a la primera gana x puntos etc y guardarlo en la lista de la clase DadesJugadorsHighScore
 // TODO: Boton para ver ranquin de todos los jugadores ordenados por puntuacion
 // TODO: El controlador ha de gestionar les possibles excepcions en temps d’execució. No se si se refiere a usar excepciones literales o solo controlar errores.
@@ -31,8 +30,10 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
         val txtNumeroEncertar = TextField()
 
         // Labels
+        val lblMissatge = Label()
         val lblResultat = Label()
         val lblHistorial = Label("Números provats: ")
+        var lblPuntuacioJugador = Label("La teva puntuació: ${controlador.getJugador().getMillorPuntacio()}")
 
         // Desplegable per colors
         val desplegableColors = ComboBox<ModeClarFosc>()
@@ -43,13 +44,17 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
 
             val numeroUsuari = txtNumeroEncertar.text.toIntOrNull()
 
-            if (numeroUsuari == null) lblResultat.text = "Introdueix un número vàlid entre 1 i 100"
+            if (lblResultat.text == "Has encertat el número!" || lblResultat.text == "Ja has guanyat, no pots tornar a adivinar.") lblResultat.text = "Ja has guanyat, no pots tornar a adivinar."
+            else if (controlador.comprovarIntents() == 0 || lblResultat.text == "Ja has perdut, no pots tornar a adivinar.") lblResultat.text = "Ja has perdut, no pots tornar a adivinar."
             else {
-                val resultat = controlador.comprovarNumero(numeroUsuari)
-                lblResultat.text = resultat
-
-                // Actualitzar historial
-                lblHistorial.text = "Números provats: ${controlador.obtenirHistorial()}"
+                if (numeroUsuari == null) lblResultat.text = "Introdueix un número vàlid entre 1 i 100"
+                else {
+                    val resultat = controlador.comprovarNumero(numeroUsuari)
+                    lblPuntuacioJugador.text = "La teva puntuació: ${controlador.getJugador().getMillorPuntacio()}"
+                    lblResultat.text = resultat
+                    // Actualitzar historial
+                    lblHistorial.text = "Números provats: ${controlador.obtenirHistorial()}"
+                }
             }
         }
 
@@ -75,7 +80,7 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
 
         // Mouse en el botó
         btnEncertar.setOnMouseEntered {
-            lblResultat.text = "Prova sort!"
+            lblMissatge.text = "Prova sort!"
         }
 
         // Organitzar el contingut de la vista
@@ -87,6 +92,8 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
             Label("Introdueix un número del 1 al 100:"),
             txtNumeroEncertar,
             btnEncertar,
+            lblPuntuacioJugador,
+            lblMissatge,
             lblResultat,
             lblHistorial,
             btnNovaPartida

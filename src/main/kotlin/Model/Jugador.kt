@@ -1,14 +1,35 @@
 package Model
 
 /**
- * Data classe de dades que representa un jugador del joc.
+ * Classe de dades que representa un jugador del joc.
  *
  * @property nom Nom del jugador
  * @property millorPuntuacio Millor puntuació aconseguida
  * @author Xavi-H && 21adannrioss
  * @since 07/03/2026
  */
-data class Jugador(
-    val nom: String,
-    var millorPuntuacio: Int
-)
+class Jugador{
+    private val nom: String
+    private var millorPuntuacio: Int
+
+    constructor(nom: String){
+        this.nom = nom
+        this.millorPuntuacio = 100
+    }
+
+    /**
+     * Cada cop que falli l'encert se li resta 20 punts a la puntuació total
+     */
+    public fun reduirPunts(){
+        this.millorPuntuacio -= 20
+    }
+
+    public fun getMillorPuntacio(): Int {
+        return this.millorPuntuacio
+    }
+
+    public fun getNom(): String{
+        return this.nom
+    }
+
+}

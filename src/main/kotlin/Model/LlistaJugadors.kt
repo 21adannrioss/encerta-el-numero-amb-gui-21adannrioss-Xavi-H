@@ -18,7 +18,7 @@ class LlistaJugadors {
     constructor() {
         this.llistaJugadors = mutableListOf()
     }
-
+/*
     /**
      * Actualitza el rànquing amb la puntuació d'un jugador.
      *
@@ -27,6 +27,7 @@ class LlistaJugadors {
      * @author Xavi-H && 21adannrioss
      * @since 07/03/2026
      */
+    // TODO: No tiene sentido esta funcion, o no la entiendo, comparando los intentos con la puntuacion y luego asignandole el numero de intentos a la puntuacion
     public fun actualitzarRanking(nom: String, intents: Int) {
         var trobat = false
 
@@ -42,6 +43,7 @@ class LlistaJugadors {
         if (!trobat) {
             llistaJugadors.add(Jugador(nom, intents))
         }
+
     }
 
     /**
@@ -62,5 +64,8 @@ class LlistaJugadors {
     }
     public fun addJugador(jugador: Jugador){
         this.llistaJugadors.add(jugador)
+
     }
+
+ */
 }
