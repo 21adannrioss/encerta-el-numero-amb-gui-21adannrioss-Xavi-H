@@ -17,9 +17,7 @@ class Jugador{
         this.millorPuntuacio = 100
     }
 
-    /**
-     * Cada cop que falli l'encert se li resta 20 punts a la puntuació total
-     */
+    // Cada cop que falli l'encert se li resta 20 punts a la puntuació total
     public fun reduirPunts(){
         this.millorPuntuacio -= 20
     }

@@ -4,7 +4,7 @@ class Partida {
     private val min: Int
     private val max: Int
     private val intentsMax: Int
-    private val numeroRandom: Int
+    private var numeroRandom: Int
     private var intentsActuals: Int
     private var historial: MutableList<Int>
 
@@ -74,6 +74,8 @@ class Partida {
      */
     public fun reiniciar() {
         this.historial.clear()
+        this.intentsActuals = 0
+        this.numeroRandom = (this.min..this.max).random()
     }
 
     /**
