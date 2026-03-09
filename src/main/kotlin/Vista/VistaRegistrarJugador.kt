@@ -10,8 +10,7 @@ import javafx.scene.control.TextField
 import javafx.scene.layout.VBox
 import javafx.stage.Stage
 
-class VistaRegistrarJugador: Application() {
-    private val controller = ControladorEncertaNumero()
+class VistaRegistrarJugador(private val controller: ControladorEncertaNumero): Application() {
     override fun start(primaryStage: Stage) {
         val txtNomJugador = TextField()
         val btnRegistrarJugador = Button("Registrar Jugador")

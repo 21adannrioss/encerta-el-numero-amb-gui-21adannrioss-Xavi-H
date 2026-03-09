@@ -13,8 +13,8 @@ import javafx.scene.layout.VBox
 import javafx.stage.Stage
 
 // Faltaria hacer:
-// TODO: Hacer una especie de puntuaciones para si lo acierta a la primera gana x puntos etc y guardarlo en la lista de la clase DadesJugadorsHighScore
-// TODO: Boton para ver ranquin de todos los jugadores ordenados por puntuacion
+// TODO: Ordenar ranking de puntuacion
+// TODO: Mejorar Diseño de la vista i mejorar README (esto lo hacemos mañana cuando lo tengamos todo echo)
 // TODO: El controlador ha de gestionar les possibles excepcions en temps d’execució. No se si se refiere a usar excepciones literales o solo controlar errores.
 
 class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): Application() {
@@ -25,6 +25,7 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
         // Botons
         val btnEncertar = Button("Encertar")
         val btnNovaPartida = Button("Nova partida")
+        val btnMostrarRanking = Button("Mostrar Ranking Jugadors")
 
         // Text
         val txtNumeroEncertar = TextField()
@@ -34,6 +35,7 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
         val lblResultat = Label()
         val lblHistorial = Label("Números provats: ")
         var lblPuntuacioJugador = Label("La teva puntuació: ${controlador.getJugador().getMillorPuntacio()}")
+        var lblRankingJugadors = Label()
 
         // Desplegable per colors
         val desplegableColors = ComboBox<ModeClarFosc>()
@@ -64,6 +66,8 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
             lblResultat.text = "Nova partida iniciada!"
             lblHistorial.text = "Números provats: "
             txtNumeroEncertar.clear()
+            val vistaRegistrarJugador = VistaRegistrarJugador(controlador)
+            vistaRegistrarJugador.start(primaryStage)
         }
 
         // Canviar mode clar/fosc
@@ -83,6 +87,10 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
             lblMissatge.text = "Prova sort!"
         }
 
+        btnMostrarRanking.setOnAction {
+            lblRankingJugadors.text = controlador.generarRanking()
+        }
+
         // Organitzar el contingut de la vista
         val vBox = VBox(10.0)
         vBox.padding = Insets(20.0)
@@ -96,11 +104,13 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
             lblMissatge,
             lblResultat,
             lblHistorial,
-            btnNovaPartida
+            btnNovaPartida,
+            btnMostrarRanking,
+            lblRankingJugadors
         )
 
         primaryStage.title = "Encerta el número"
-        primaryStage.scene = Scene(vBox, 320.0, 250.0)
+        primaryStage.scene = Scene(vBox, 620.0, 450.0)
         primaryStage.show()
     }
 }

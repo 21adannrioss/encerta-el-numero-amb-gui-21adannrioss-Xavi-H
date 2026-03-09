@@ -29,10 +29,10 @@ class ControladorEncertaNumero {
 
     public fun registrarJugador(nomJugador: String) {
         this.jugador = Jugador(nomJugador)
-        //this.jugadors.addJugador(jugador)
     }
 
     public fun novaPartida(){
+        this.jugadors.setJugador(this.jugador)
         this.partida.reiniciar()
     }
 
@@ -46,6 +46,10 @@ class ControladorEncertaNumero {
     }
     public  fun getJugador(): Jugador {
         return this.jugador
+    }
+
+    public fun generarRanking(): String{
+        return this.jugadors.generarRankingText()
     }
 
 }

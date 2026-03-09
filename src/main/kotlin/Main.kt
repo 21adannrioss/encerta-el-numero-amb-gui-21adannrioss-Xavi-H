@@ -1,3 +1,5 @@
+import Controller.ControladorEncertaNumero
+import Vista.VistaAplicacio
 import Vista.VistaRegistrarJugador
 import javafx.application.Application
 
@@ -7,5 +9,5 @@ import javafx.application.Application
  * @since 06/03/2026
  */
 fun main() {
-    Application.launch(VistaRegistrarJugador::class.java)
+    Application.launch(VistaAplicacio::class.java)
 }
