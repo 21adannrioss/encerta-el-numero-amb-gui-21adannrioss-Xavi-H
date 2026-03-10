@@ -18,13 +18,20 @@ class ControladorEncertaNumero {
 
     @Throws(NumeroJaIntentatException::class, NumeroForaRangException::class, SenseIntentsException::class)
     fun comprovarNumero(num: Int): String {
+        // TODO: Esto hay que revisarlo
         if (num !in 0..100) throw NumeroForaRangException()
         if (this.partida.jaExisteix(num)) throw NumeroJaIntentatException()
         if (this.partida.getIntentsActuals() >= this.partida.getIntentsMax()) throw SenseIntentsException()
 
         this.partida.aumentarIntents()
         this.jugador.reduirPunts()
-        this.partida.registrarIntent(num)
+        try {
+            this.partida.registrarIntent(num)
+        } catch (e: NumeroForaRangException){
+            println(e)
+        } catch (e: NumeroJaIntentatException) {
+            println(e)
+        }
 
         if (num == this.partida.getNumeroRandom()) return "Has encertat el número!"
         if (num < this.partida.getNumeroRandom()) return "El número és més gran"

@@ -27,8 +27,8 @@ class VistaRegistrarJugador(private val controller: ControladorEncertaNumero): A
         btnRegistrarJugador.setOnAction {
             val nomJugador = txtNomJugador.text
             if (nomJugador.isNotBlank()){
-                controller.registrarJugador(nomJugador)
-                val vistaJoc = VistaEncertaNumeroGUI(controller)
+                this.controller.registrarJugador(nomJugador)
+                val vistaJoc = VistaEncertaNumeroGUI(this.controller)
                 vistaJoc.start(primaryStage)
             } else {
                 missatge.text = "Introdueix el teu nom!"

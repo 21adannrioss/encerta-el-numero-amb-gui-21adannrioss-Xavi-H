@@ -8,7 +8,7 @@ class VistaAplicacio: Application() {
     private val controller = ControladorEncertaNumero()
 
     override fun start(stage: Stage) {
-        val vistaRegistrarJugador = VistaRegistrarJugador(controller)
+        val vistaRegistrarJugador = VistaRegistrarJugador(this.controller)
         vistaRegistrarJugador.start(stage)
     }
 }

@@ -32,7 +32,7 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
         val lblMissatge = Label()
         val lblResultat = Label()
         val lblHistorial = Label("Números provats: ")
-        var lblPuntuacioJugador = Label("La teva puntuació: ${controlador.getJugador().getMillorPuntacio()}")
+        var lblPuntuacioJugador = Label("La teva puntuació: ${this.controlador.getJugador().getMillorPuntacio()}")
         var lblRankingJugadors = Label()
 
         // Desplegable per colors
@@ -45,26 +45,26 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
             val numeroUsuari = txtNumeroEncertar.text.toIntOrNull()
 
             if (lblResultat.text == "Has encertat el número!" || lblResultat.text == "Ja has guanyat, no pots tornar a adivinar.") lblResultat.text = "Ja has guanyat, no pots tornar a adivinar."
-            else if (controlador.comprovarIntents() == 0 || lblResultat.text == "Ja has perdut, no pots tornar a adivinar.") lblResultat.text = "Ja has perdut, no pots tornar a adivinar."
+            else if (this.controlador.comprovarIntents() == 0 || lblResultat.text == "Ja has perdut, no pots tornar a adivinar.") lblResultat.text = "Ja has perdut, no pots tornar a adivinar. El numero era ${controlador.getNumeroRandom()}"
             else {
                 if (numeroUsuari == null) lblResultat.text = "Introdueix un número vàlid entre 1 i 100"
                 else {
-                    val resultat = controlador.comprovarNumero(numeroUsuari)
-                    lblPuntuacioJugador.text = "La teva puntuació: ${controlador.getJugador().getMillorPuntacio()}"
+                    val resultat = this.controlador.comprovarNumero(numeroUsuari)
+                    lblPuntuacioJugador.text = "La teva puntuació: ${this.controlador.getJugador().getMillorPuntacio()}"
                     lblResultat.text = resultat
                     // Actualitzar historial
-                    lblHistorial.text = "Números provats: ${controlador.obtenirHistorial()}"
+                    lblHistorial.text = "Números provats: ${this.controlador.obtenirHistorial()}"
                 }
             }
         }
 
         // Nova partida
         btnNovaPartida.setOnAction {
-            controlador.novaPartida()
+            this.controlador.novaPartida()
             lblResultat.text = "Nova partida iniciada!"
             lblHistorial.text = "Números provats: "
             txtNumeroEncertar.clear()
-            val vistaRegistrarJugador = VistaRegistrarJugador(controlador)
+            val vistaRegistrarJugador = VistaRegistrarJugador(this.controlador)
             vistaRegistrarJugador.start(primaryStage)
         }
 
@@ -86,7 +86,7 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
         }
 
         btnMostrarRanking.setOnAction {
-            lblRankingJugadors.text = controlador.generarRanking()
+            lblRankingJugadors.text = this.controlador.generarRanking()
         }
 
         // Organitzar el contingut de la vista
