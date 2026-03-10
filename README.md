@@ -27,7 +27,11 @@ L'aplicació només es pot tancar **tancant la finestra del programa**.
 
 # 🕹️ Funcionament del joc
 
-// TODO: Poner imagenes de como funciona
+### Vista login:
+![Vista login Jugador.png](imagenes%20Readme/Vista%20login%20Jugador.png)
+## Vista Joc:
+![ImatgeJoc.png](imagenes%20Readme/ImatgeJoc.png)
+
 ---
 ## 📦 Model
 
