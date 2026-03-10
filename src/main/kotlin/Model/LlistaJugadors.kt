@@ -45,7 +45,7 @@ class LlistaJugadors {
         }
         var textRanking = "--- RÀNQUING ---\n"
         for (jugador in jugadorsOrdenats) {
-            textRanking += "${jugador.getNom()}: ${jugador.getMillorPuntacio()} \n"
+            textRanking += "${jugador.getNom()}: ${jugador.getMillorPuntacio()} fitxes \n"
         }
         return textRanking
     }

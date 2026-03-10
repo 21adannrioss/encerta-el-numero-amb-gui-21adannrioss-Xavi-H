@@ -1,5 +1,7 @@
 package Model
 
+import Exception.FitxesMenorACeroException
+
 /**
  * Classe de dades que representa un jugador del joc.
  *
@@ -19,7 +21,8 @@ class Jugador{
 
     // Cada cop que falli l'encert se li resta 20 punts a la puntuació total
     public fun reduirPunts(){
-        this.millorPuntuacio -= 20
+        if (this.millorPuntuacio > 0) this.millorPuntuacio -= 20
+        else throw FitxesMenorACeroException()
     }
 
     public fun getMillorPuntacio(): Int {

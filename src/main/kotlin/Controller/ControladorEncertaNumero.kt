@@ -19,24 +19,28 @@ class ControladorEncertaNumero {
     @Throws(NumeroJaIntentatException::class, NumeroForaRangException::class, SenseIntentsException::class)
     fun comprovarNumero(num: Int): String {
         try {
-            this.partida.aumentarIntents()
-        } catch (e: SenseIntentsException) {
-            println(e.message)
-        }
-
-        this.jugador.reduirPunts()
-
-        try {
             this.partida.registrarIntent(num)
+            this.partida.aumentarIntents()
+            this.jugador.reduirPunts()
+
+            if (num == this.partida.getNumeroRandom()) return "Has encertat el número!"
+            if (num < this.partida.getNumeroRandom()) return "El número és més gran"
+            return "El número és més petit"
         } catch (e: NumeroForaRangException){
             println(e.message)
+            println(e)
         } catch (e: NumeroJaIntentatException) {
             println(e.message)
+            println(e)
+        } catch (e: SenseIntentsException) {
+            println(e.message)
+            println(e)
+        } catch (e: FitxesMenorACeroException) {
+            println(e.message)
+            println(e)
+        } finally {
+            return "Introdueix un número vàlid"
         }
-
-        if (num == this.partida.getNumeroRandom()) return "Has encertat el número!"
-        if (num < this.partida.getNumeroRandom()) return "El número és més gran"
-        return "El número és més petit"
     }
 
     public fun registrarJugador(nomJugador: String) {

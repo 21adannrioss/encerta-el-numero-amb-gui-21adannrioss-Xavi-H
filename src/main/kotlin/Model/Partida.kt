@@ -46,11 +46,13 @@ class Partida {
      */
     public fun registrarIntent(numero: Int) {
         if (numero >= this.min && numero <= this.max) {
-            throw NumeroForaRangException()
-        } else if(!jaExisteix(numero)) {
-            this.historial.add(numero)
+            if (!jaExisteix(numero)){
+                this.historial.add(numero)
+            } else{
+                throw NumeroJaIntentatException()
+            }
         } else {
-            throw NumeroJaIntentatException()
+            throw NumeroForaRangException()
         }
     }
 
