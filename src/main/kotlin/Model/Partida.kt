@@ -44,6 +44,7 @@ class Partida {
      * @author Xavi-H && 21adannrioss
      * @since 07/03/2026
      */
+    @Throws(NumeroJaIntentatException::class, NumeroForaRangException::class)
     public fun registrarIntent(numero: Int) {
         if (numero >= this.min && numero <= this.max) {
             if (!jaExisteix(numero)){

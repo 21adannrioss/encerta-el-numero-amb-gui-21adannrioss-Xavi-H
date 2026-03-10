@@ -10,6 +10,11 @@ import javafx.scene.control.TextField
 import javafx.scene.layout.VBox
 import javafx.stage.Stage
 
+/**
+ * Vista de registre del jugador, on introduirà el seu nom
+ * @author Xavi-H && Adan
+ * @since 08/03/2026
+ */
 class VistaRegistrarJugador(private val controller: ControladorEncertaNumero): Application() {
     override fun start(primaryStage: Stage) {
         val txtNomJugador = TextField()

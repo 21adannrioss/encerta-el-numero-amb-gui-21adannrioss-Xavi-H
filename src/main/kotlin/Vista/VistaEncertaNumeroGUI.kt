@@ -15,6 +15,11 @@ import javafx.stage.Stage
 // Faltaria hacer:
 // TODO: Mejorar Diseño de la vista i mejorar README (esto lo hacemos mañana cuando lo tengamos todo echo)
 
+/**
+ * Vista principal del joc, es on s'adivina el numero, és mostra la puntuació etc
+ * @author XAvi-H && Adan
+ * @since 06/03/2026
+ */
 class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): Application() {
 
     // Interficie gràfica

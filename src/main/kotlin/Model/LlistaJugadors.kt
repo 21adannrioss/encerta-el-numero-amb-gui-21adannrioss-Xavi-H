@@ -19,6 +19,11 @@ class LlistaJugadors {
         this.llistaJugadors = mutableListOf()
     }
 
+    /**
+     * Setter per afegir un jugador a la llista
+     * @author Xavi-H && Adan
+     * @since 07/03/2026
+     */
     public fun setJugador(jugador: Jugador) {
         this.llistaJugadors.add(jugador)
     }
