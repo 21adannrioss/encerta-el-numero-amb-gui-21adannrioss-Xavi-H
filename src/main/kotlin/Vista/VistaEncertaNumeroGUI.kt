@@ -45,6 +45,12 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
         desplegableColors.items.addAll(ModeClarFosc.values())
 
         // Botó encertar
+        btnEncertar.style =
+            "-fx-background-color: #4CAF50;" +
+                    "-fx-text-fill: white;" +
+                    "-fx-background-radius: 20;" +
+                    "-fx-border-radius: 20;" +
+                    "-fx-border-color: darkgreen;"
         btnEncertar.setOnAction {
 
             val numeroUsuari = txtNumeroEncertar.text.toIntOrNull()
@@ -64,6 +70,13 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
         }
 
         // Nova partida
+        btnNovaPartida.style =
+            "-fx-background-color: #F80000;" +
+                    "-fx-text-fill: white;" +
+                    "-fx-background-radius: 20;" +
+                    "-fx-border-radius: 20;" +
+                    "-fx-border-color: darkred;"
+
         btnNovaPartida.setOnAction {
             this.controlador.novaPartida()
             lblResultat.text = "Nova partida iniciada!"
@@ -89,6 +102,13 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
         btnEncertar.setOnMouseEntered {
             lblMissatge.text = "Prova sort!"
         }
+
+        btnMostrarRanking.style =
+        "-fx-background-color: #4CAF50;" +
+                "-fx-text-fill: white;" +
+                "-fx-background-radius: 20;" +
+                "-fx-border-radius: 20;" +
+                "-fx-border-color: darkgreen;"
 
         btnMostrarRanking.setOnAction {
             lblRankingJugadors.text = this.controlador.generarRanking()
