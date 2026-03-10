@@ -1,5 +1,9 @@
 package Model
 
+import Exception.NumeroForaRangException
+import Exception.NumeroJaIntentatException
+import Exception.SenseIntentsException
+
 class Partida {
     private val min: Int
     private val max: Int
@@ -41,8 +45,12 @@ class Partida {
      * @since 07/03/2026
      */
     public fun registrarIntent(numero: Int) {
-        if (!jaExisteix(numero)) {
+        if (numero >= this.min && numero <= this.max) {
+            throw NumeroForaRangException()
+        } else if(!jaExisteix(numero)) {
             this.historial.add(numero)
+        } else {
+            throw NumeroJaIntentatException()
         }
     }
 
@@ -84,7 +92,11 @@ class Partida {
      * @since 08/03/2026
      */
     public fun aumentarIntents(){
-        this.intentsActuals++
+        if(this.intentsActuals < 5) {
+            this.intentsActuals++
+        } else {
+            throw SenseIntentsException()
+        }
     }
 
     /**

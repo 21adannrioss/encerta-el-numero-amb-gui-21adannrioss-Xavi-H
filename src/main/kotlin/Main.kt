@@ -1,6 +1,4 @@
-import Controller.ControladorEncertaNumero
 import Vista.VistaAplicacio
-import Vista.VistaRegistrarJugador
 import javafx.application.Application
 
 /**

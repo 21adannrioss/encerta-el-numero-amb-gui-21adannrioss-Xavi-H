@@ -45,12 +45,12 @@ class VistaEncertaNumeroGUI(private val controlador: ControladorEncertaNumero): 
             val numeroUsuari = txtNumeroEncertar.text.toIntOrNull()
 
             if (lblResultat.text == "Has encertat el número!" || lblResultat.text == "Ja has guanyat, no pots tornar a adivinar.") lblResultat.text = "Ja has guanyat, no pots tornar a adivinar."
-            else if (this.controlador.comprovarIntents() == 0 || lblResultat.text == "Ja has perdut, no pots tornar a adivinar.") lblResultat.text = "Ja has perdut, no pots tornar a adivinar. El numero era ${controlador.getNumeroRandom()}"
+            else if (this.controlador.comprovarIntents() == 0 || lblResultat.text == "Ja has perdut, no pots tornar a adivinar. El número era ${this.controlador.getNumeroRandom()}") lblResultat.text = "Ja has perdut, no pots tornar a adivinar. El número era ${this.controlador.getNumeroRandom()}"
             else {
                 if (numeroUsuari == null) lblResultat.text = "Introdueix un número vàlid entre 1 i 100"
                 else {
                     val resultat = this.controlador.comprovarNumero(numeroUsuari)
-                    lblPuntuacioJugador.text = "La teva puntuació: ${this.controlador.getJugador().getMillorPuntacio()}"
+                    lblPuntuacioJugador.text = "La teva puntuació: ${this.controlador.getJugador().getMillorPuntacio()} fitxes."
                     lblResultat.text = resultat
                     // Actualitzar historial
                     lblHistorial.text = "Números provats: ${this.controlador.obtenirHistorial()}"
