@@ -27,16 +27,12 @@ class ControladorEncertaNumero {
             if (num < this.partida.getNumeroRandom()) return "El número és més gran"
             return "El número és més petit"
         } catch (e: NumeroForaRangException){
-            println(e.message)
             println(e)
         } catch (e: NumeroJaIntentatException) {
-            println(e.message)
             println(e)
         } catch (e: SenseIntentsException) {
-            println(e.message)
             println(e)
         } catch (e: FitxesMenorACeroException) {
-            println(e.message)
             println(e)
         } finally {
             return "Introdueix un número vàlid"
