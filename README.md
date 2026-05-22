@@ -1,4 +1,4 @@
-# 🎯 Encerta el número amb GUI
+# 🎯 Encerta el número amb GUI 🎯
 
 Projecte desenvolupat per al **Mòdul 0485 – Programació**  
 Activitat **A47 – Llibreries de classes fonamentals (RA6-RA5)**
@@ -7,7 +7,7 @@ Aplicació desenvolupada amb **Kotlin** i **JavaFX** que implementa el joc clàs
 
 ---
 
-# 📌 Descripció del projecte
+# Descripció del projecte
 
 L'aplicació proposa a l'usuari endevinar un número aleatori generat pel sistema dins d'un rang determinat.
 
@@ -25,7 +25,7 @@ L'aplicació només es pot tancar **tancant la finestra del programa**.
 
 ---
 
-# 🕹️ Funcionament del joc
+# Funcionament del joc
 
 ### Vista login:
 ![Vista login Jugador.png](imagenes%20Readme/Vista%20login%20Jugador.png)
@@ -33,7 +33,7 @@ L'aplicació només es pot tancar **tancant la finestra del programa**.
 ![ImatgeJoc.png](imagenes%20Readme/ImatgeJoc.png)
 
 ---
-## 📦 Model
+## Model
 
 Conté les estructures de dades de l'aplicació.
 
@@ -44,22 +44,22 @@ Funcionalitats principals:
 - Llista de jugadors que guarda els diferents jugadors amb les seves respectives dades
 - Classe Partida que guarda els paraemtres com el valor mínimi màxim acceptat, el némero random i l'historial dels números jugats.
 
-## ⚙️ Tecnologies utilitzades
+## Tecnologies utilitzades
 
 - Kotlin
 - JavaFX
 - Gradle
 - IntelliJ IDEA
 
-## 🚀 Execució del projecte
+## Execució del projecte
 
 - **Clonar** el repositori: git clone <repository-url>
 - Obrir el projecte amb IntelliJ IDEA
 - Executar la funció **main** del projecte.
 
-## 👥 Autors
+## Autors
 
 Projecte desenvolupat en parella per a l'activitat A47 del mòdul Programació (0485).
 Alumnes:
 - Xavi Hurtado Picón
-- Adan Elouadah de Ríos
+- Adan El Ouadah de Rios
